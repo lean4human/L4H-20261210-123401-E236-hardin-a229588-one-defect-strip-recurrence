@@ -24,6 +24,30 @@
           "value": "对固定三行的条带，从列数为七起，每个计数都可由前四项求出。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty or one-column list contributes zero defects. The recurrence starts at t=0, using indices 7 through 3. Each bond is counted once only across consecutive in-bounds columns. An unused colour is allowed.",
+        "correspondence": {
+          "conclusion": "The target asserts the displayed fourth-order integer equality with coefficients 10, −29, +20, −4 in the original order, with n=t+7 for every natural t.",
+          "correspondence": "The count filters the entire array type by the two stated conditions. Adjacent columns and an empty within-column set encode precisely the five bond pairs. The order lift supplies the row-major rank. The shift and casts preserve all indices and signed coefficients.",
+          "definitions": "The finite array type, finite sets of permitted bonds, equality of endpoint colours, accumulated defect count, and row-major canonical predicate reproduce the source definition and archive statement echo.",
+          "hypotheses": "There are three rows, n positive columns, three permitted colours, exactly one monochromatic horizontal or antidiagonal bond and the canonical first-appearance condition. The recurrence applies at every n≥7.",
+          "reviewer": "site-review-uGD4OVUt-tYsIxXooJip95JRJ2ToC05ngk-xUXMEA-s",
+          "scope": "The source registration is the recurrence in the first FORMULA line. Its separate generating function, recurrence minimality and other strip dimensions are distinct research items. The original empirical claim and TrureTuring formal answer retain their respective credit.",
+          "source_statement": "A229588 NAME (line 131), OFFSET (line 184), and the first FORMULA line (232) specify the literal one-defect count and empirical equality for n>6."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib only and explicitly defines its objects. Source correspondence uses OEIS A229588 and the pinned archive. The separate candidate proof imports the fixed TrureTuring declaration; admission and proof elaboration remain server/CI work.",
+        "domains": "The source index is positive, the quantified index n≥7 is integral, and t ranges over ℕ. Rows and colours are each Fin 3, columns are Fin n. Counts lie in ℕ and recurrence arithmetic in ℤ.",
+        "evidence": {
+          "audit_sha256": "e529324ba08d63c6a1cbdcdc14cc6fbb6ab98118aa219e639b86491556cb4dff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b36117fc7f685a4aaa1bde9be0da9f9de91258ea33d86acacfabbb2a4314b73e"
+        },
+        "nonvacuity": "The finite filter defines genuine counts for every column length; t=0 is included and every integer n≥7 is represented. The exact defect count and canonical filter are actual constraints on arrays, with no assumption of the claimed recurrence.",
+        "preparer": "site-publication-2c0d90da1cd41d608acce863365cfd974398c676",
+        "reviewer": "site-review-uGD4OVUt-tYsIxXooJip95JRJ2ToC05ngk-xUXMEA-s",
+        "source_sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126",
+        "target_digest": "3c13923ddcc3763107ad10e2f2ace7bb472073ac0f9a1d76ae5f5be005cdde2a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2c0d90da1cd41d608acce863365cfd974398c676",
         "sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c13923ddcc3763107ad10e2f2ace7bb472073ac0f9a1d76ae5f5be005cdde2a"
     }
   }
