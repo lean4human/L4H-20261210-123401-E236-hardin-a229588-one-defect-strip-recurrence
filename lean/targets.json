@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123401-E236-hardin-a229588-one-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays with entries in $\\{0,1,2\\}$ having exactly one defect on the horizontal and antidiagonal bonds. A bond is defective if its endpoints have the same colour. Read the array row by row from left to right, starting at the top row. The colours that occur must first appear in the order $0,1,2$.\n\nIs the following recurrence valid for every integer $n\\ge 7$? Interpret the right-hand side in $\\mathbb{Z}$.\n\n$$\na(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).\n$$",
+          "title": "Hardin’s recurrence for one-defect three-colour strips (OEIS A229588)",
+          "value": "For strips of three rows, the relation computes each count from four preceding counts for every column index from seven onward."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 1$，令 $a(n)$ 为满足下列条件的 $3\\times n$ 阵列数。阵列中的值属于 $\\{0,1,2\\}$，水平边与反对角边中恰有一条边的两端同色。从上到下逐行、在每行从左到右读取，实际出现的颜色按 $0,1,2$ 的顺序首次出现。\n\n对每个整数 $n\\ge 7$，下列递推式是否成立？右侧在整数环 $\\mathbb{Z}$ 中计算。\n\n$$\na(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).\n$$",
+          "title": "Hardin 的单缺陷三色条带计数递推猜想（OEIS A229588）",
+          "value": "对固定三行的条带，从列数为七起，每个计数都可由前四项求出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229588, FORMULA, first line (“Empirical”), for n>6. The sequence definition is in NAME and the offset is in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "The recurrence is presented as empirical in R. H. Hardin’s OEIS entry A229588. TrureTuring issue #30838 registers the all-length claim for n≥7. TrureTuring proves that recurrence for the literal row-major array count in D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229588Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "2c0d90da1cd41d608acce863365cfd974398c676",
+        "sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126"
+      },
+      "state": "preparing",
+      "target_digest": "3c13923ddcc3763107ad10e2f2ace7bb472073ac0f9a1d76ae5f5be005cdde2a"
+    }
+  }
 }
