@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "literal-array-domain",
+      "lean_fragment": "Finset.univ.filter fun A : Fin 3 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The horizontal bonds join $(i,j)$ to $(i,j+1)$. The antidiagonal bonds join $(i+1,j)$ to $(i,j+1)$. Include each such bond once when both cells lie in the array.",
+      "id": "horizontal-and-antidiagonal-bonds",
+      "lean_fragment": "def HardinA229588.withinColumn : Finset (Fin 3 × Fin 3) := ∅\n\n/-- Pairs of row indices in successive columns, left column first. -/\ndef HardinA229588.betweenColumns : Finset (Fin 3 × Fin 3) :=\n  {(0, 0), (1, 1), (2, 2), (1, 0), (2, 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "having exactly one defect on the horizontal and antidiagonal bonds. A bond is defective if its endpoints have the same colour.",
+      "id": "exactly-one-defect",
+      "lean_fragment": "(List.ofFn fun j i => A (i, j)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells row by row from left to right and the rows from top to bottom. For every cell of colour $c$, each colour $b<c$ must already have appeared. A colour may be absent.",
+      "id": "row-major-colour-normalisation",
+      "lean_fragment": "@HardinA229588.canonical (Fin 3 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following recurrence valid for every integer $n\\ge 7$? Interpret the right-hand side in $\\mathbb{Z}$.\n\n$$\na(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).\n$$",
+      "id": "universal-integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229588.count (t + 7) : ℤ) =\n      10 * (HardinA229588.count (t + 6) : ℤ) - 29 * (HardinA229588.count (t + 5) : ℤ) +\n      20 * (HardinA229588.count (t + 4) : ℤ) - 4 * (HardinA229588.count (t + 3) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c0d90da1cd41d608acce863365cfd974398c676",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the literal count through horizontal and antidiagonal bonds and row-major colour normalization, then states the recurrence in integers at every index from seven onward. The fixed TrureTuring result establishes that same relation.",
+      "credit": "R. H. Hardin is the author of OEIS A229588, dated 26 September 2013. TrureTuring registers this assertion in issue #30838 and supplies the formal result HardinA229588Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The OEIS entry supplies an empirical fourth-order relation for exact one-defect three-colour arrays. An all-length recurrence turns these finite combinatorial counts into a fixed-order computation.",
+      "statement": "For each $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays with entries in $\\{0,1,2\\}$ having exactly one defect on the horizontal and antidiagonal bonds. A bond is defective if its endpoints have the same colour. Read the array row by row from left to right, starting at the top row. The colours that occur must first appear in the order $0,1,2$.\n\nIs the following recurrence valid for every integer $n\\ge 7$? Interpret the right-hand side in $\\mathbb{Z}$.\n\n$$\na(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).\n$$",
+      "title": "Hardin’s recurrence for one-defect three-colour strips (OEIS A229588)"
+    },
+    "zh": {
+      "contribution": "冻结目标以水平边、反对角边上的恰一个缺陷及行优先颜色规范化定义实际计数，并在整数环中表述从第七项起的全称递推等式。TrureTuring 固定声明对应这一完整命题。",
+      "credit": "原经验递推式归属于 R. H. Hardin 署期 2013 年 9 月 26 日的 OEIS A229588 条目。TrureTuring issue #30838 登记该命题，固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 HardinA229588Strip.result 给出已有形式化解答。",
+      "motivation": "OEIS A229588 给出了三行单缺陷三色阵列计数的经验四阶递推式。对所有指定列数证明递推式，可使这类有限组合计数由固定阶数的递推确定。",
+      "statement": "对每个 $n\\ge 1$，令 $a(n)$ 为满足下列条件的 $3\\times n$ 阵列数。阵列中的值属于 $\\{0,1,2\\}$，水平边与反对角边中恰有一条边的两端同色。从上到下逐行、在每行从左到右读取，实际出现的颜色按 $0,1,2$ 的顺序首次出现。\n\n对每个整数 $n\\ge 7$，下列递推式是否成立？右侧在整数环 $\\mathbb{Z}$ 中计算。\n\n$$\na(n)=10a(n-1)-29a(n-2)+20a(n-3)-4a(n-4).\n$$",
+      "title": "Hardin 的单缺陷三色条带计数递推猜想（OEIS A229588）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123401-E236-hardin-a229588-one-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "The empty or one-column list contributes zero defects. The recurrence starts at t=0, using indices 7 through 3. Each bond is counted once only across consecutive in-bounds columns. An unused colour is allowed.",
+    "correspondence": {
+      "conclusion": "The target asserts the displayed fourth-order integer equality with coefficients 10, −29, +20, −4 in the original order, with n=t+7 for every natural t.",
+      "correspondence": "The count filters the entire array type by the two stated conditions. Adjacent columns and an empty within-column set encode precisely the five bond pairs. The order lift supplies the row-major rank. The shift and casts preserve all indices and signed coefficients.",
+      "definitions": "The finite array type, finite sets of permitted bonds, equality of endpoint colours, accumulated defect count, and row-major canonical predicate reproduce the source definition and archive statement echo.",
+      "hypotheses": "There are three rows, n positive columns, three permitted colours, exactly one monochromatic horizontal or antidiagonal bond and the canonical first-appearance condition. The recurrence applies at every n≥7.",
+      "reviewer": "site-review-uGD4OVUt-tYsIxXooJip95JRJ2ToC05ngk-xUXMEA-s",
+      "scope": "The source registration is the recurrence in the first FORMULA line. Its separate generating function, recurrence minimality and other strip dimensions are distinct research items. The original empirical claim and TrureTuring formal answer retain their respective credit.",
+      "source_statement": "A229588 NAME (line 131), OFFSET (line 184), and the first FORMULA line (232) specify the literal one-defect count and empirical equality for n>6."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib only and explicitly defines its objects. Source correspondence uses OEIS A229588 and the pinned archive. The separate candidate proof imports the fixed TrureTuring declaration; admission and proof elaboration remain server/CI work.",
+    "domains": "The source index is positive, the quantified index n≥7 is integral, and t ranges over ℕ. Rows and colours are each Fin 3, columns are Fin n. Counts lie in ℕ and recurrence arithmetic in ℤ.",
+    "nonvacuity": "The finite filter defines genuine counts for every column length; t=0 is included and every integer n≥7 is represented. The exact defect count and canonical filter are actual constraints on arrays, with no assumption of the claimed recurrence.",
+    "preparer": "site-publication-2c0d90da1cd41d608acce863365cfd974398c676",
+    "reviewer": "site-review-uGD4OVUt-tYsIxXooJip95JRJ2ToC05ngk-xUXMEA-s",
+    "source_sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126",
+    "target_digest": "3c13923ddcc3763107ad10e2f2ace7bb472073ac0f9a1d76ae5f5be005cdde2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229588, FORMULA, first line (“Empirical”), for n>6. The sequence definition is in NAME and the offset is in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "The recurrence is presented as empirical in R. H. Hardin’s OEIS entry A229588. TrureTuring issue #30838 registers the all-length claim for n≥7. TrureTuring proves that recurrence for the literal row-major array count in D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229588Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "2c0d90da1cd41d608acce863365cfd974398c676",
+    "sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126"
+  },
+  "source_digest": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126",
+  "sources": {
+    "README.md": {
+      "sha256": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229588.Column (q k : ℕ) := Fin k → Fin q\n\ndef HardinA229588.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : HardinA229588.Column q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229588.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229588.Column q k → List (HardinA229588.Column q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229588.bondDefects V r t + HardinA229588.bondDefects H t t +\n      HardinA229588.tailDefects H V t ts\n\ndef HardinA229588.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229588.Column q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229588.bondDefects H r r + HardinA229588.tailDefects H V r rs\n\ndef HardinA229588.withinColumn : Finset (Fin 3 × Fin 3) := ∅\n\n/-- Pairs of row indices in successive columns, left column first. -/\ndef HardinA229588.betweenColumns : Finset (Fin 3 × Fin 3) :=\n  {(0, 0), (1, 1), (2, 2), (1, 0), (2, 1)}\n\ndef HardinA229588.canonical {C : Type*} [LT C] {q : ℕ} (A : C → Fin q) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n/-- Exactly one monochromatic bond, with colors introduced in row-major order. -/\nnoncomputable def HardinA229588.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun A : Fin 3 × Fin n → Fin 3 =>\n    HardinA229588.defects HardinA229588.withinColumn HardinA229588.betweenColumns\n      (List.ofFn fun j i => A (i, j)) = 1 ∧\n    @HardinA229588.canonical (Fin 3 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A).card\n\n/-- OEIS A229588, empirical recurrence at every column index at least seven. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (HardinA229588.count (t + 7) : ℤ) =\n      10 * (HardinA229588.count (t + 6) : ℤ) - 29 * (HardinA229588.count (t + 5) : ℤ) +\n      20 * (HardinA229588.count (t + 4) : ℤ) - 4 * (HardinA229588.count (t + 3) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "3c13923ddcc3763107ad10e2f2ace7bb472073ac0f9a1d76ae5f5be005cdde2a"
+  },
+  "target_id": "proposition"
+}
