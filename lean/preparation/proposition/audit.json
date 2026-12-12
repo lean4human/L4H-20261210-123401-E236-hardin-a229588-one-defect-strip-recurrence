@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The extra total definition at n=0 is harmless since the universal recurrence only uses n≥7 and predecessor indices at least 3.",
+      "clause": "literal-array-domain",
+      "conclusion": "The cardinality of the filtered finite universe is the literal sequence count a(n), so each eligible array contributes exactly once.",
+      "definitions": "Fin 3 × Fin n indexes rows 0,1,2 and columns 0 through n−1; Fin 3 values are precisely colours 0,1,2.",
+      "dependencies": "The target uses Mathlib Fin, Finset.univ and Finset.card with classical decidability; the count is a natural number.",
+      "hypotheses": "The total functions on this finite Cartesian product include every array of the specified shape. Both filters are applied to these functions.",
+      "nonvacuity": "The set of functions includes all-zero arrays and arrays with multiple colours. The defect and ordering conditions select the admissible subset.",
+      "quantifiers": "The count is defined for every natural column number n, in particular every positive n of the source OFFSET 1,2.",
+      "scope_and_credit": "OEIS A229588 NAME, source.html line 131, and OFFSET, lines 181–184, fix the dimensions, alphabet and positive index. Credit belongs to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single column has no bonds; at the last column the empty list case contributes zero, so there are no wraparound edges.",
+      "clause": "horizontal-and-antidiagonal-bonds",
+      "conclusion": "The five distinct ordered row pairs correspond bijectively to the specified undirected bonds between two adjacent columns, each counted once.",
+      "definitions": "In betweenColumns the first component is the row in the left column. The pairs (i,i) give the horizontal bonds and (1,0),(2,1) give the antidiagonals.",
+      "dependencies": "The meaning of the row pairs is verified with tailDefects, defects and List.ofFn, using only finite data from Mathlib.",
+      "hypotheses": "The columns form a List.ofFn of length n. The empty withinColumn set excludes vertical bonds and each recursive step consumes the next column.",
+      "nonvacuity": "For n≥2 the pair (0,0) gives a horizontal bond and (1,0) gives an antidiagonal bond, so the bond rule is substantive.",
+      "quantifiers": "For every consecutive column pair, include the three horizontal and two antidiagonal row pairs with both endpoints in bounds.",
+      "scope_and_credit": "The OEIS NAME specifies horizontal and antidiagonal bonds. The fixed archive lines 29–39 explicitly fixes their coordinates and absence of periodic bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one gives no bonds and hence a zero count; at length two an array with one defect can pass. Zero or several defects fail the equality.",
+      "clause": "exactly-one-defect",
+      "conclusion": "An array passes the defect part precisely when exactly one permitted bond has equally coloured endpoints, regardless of the colours on other cells.",
+      "definitions": "bondDefects takes the cardinality of the subset of row pairs e satisfying r e.1 = t e.2; defects sums these counts over the column list.",
+      "dependencies": "The target recursively adds natural cardinalities without subtraction and compares the total to one. The same defect interpretation is recorded in the archive.",
+      "hypotheses": "Only the specified bonds enter this sum. The equality to 1 is an exact budget, and there is also a separate canonical-colour conjunct.",
+      "nonvacuity": "At n=2, the row-major rows (0,0), (1,1) would already create two horizontal defects. The rows (0,0), (1,2), (0,2) instead create exactly one, so the condition is satisfiable.",
+      "quantifiers": "For each array in the entire finite universe the equality tests the accumulated number of monochromatic bonds over all adjacent columns.",
+      "scope_and_credit": "The phrase exactly one mistake is in the Hardin NAME. Archive lines 29–39 and 45–47 justify the monochromatic-bond interpretation for this geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell the rule forces colour zero. If colour two is absent the rule still applies and does not require any occurrence of it.",
+      "clause": "row-major-colour-normalisation",
+      "conclusion": "The filter counts precisely arrays whose colours are introduced in row-major 0,1,2 order, independent of the column sweep used for counting bonds.",
+      "definitions": "finProdFinEquiv gives the rank row*n+column on Fin 3 × Fin n; the lifted order is exactly row-major. canonical is ∀ i b, b < A i → ∃ j, j < i ∧ A j = b.",
+      "dependencies": "The order is the Mathlib finite-product equivalence order, while the bond scan is List.ofFn across columns. The archive explicitly distinguishes these two orders.",
+      "hypotheses": "The domain has three allowed colours. No surjectivity constraint is imposed, and each occurring colour requires all smaller colours to occur earlier.",
+      "nonvacuity": "The all-zero array satisfies the ordering predicate, and an array beginning with 1 fails it. The predicate therefore imposes an actual normalization condition.",
+      "quantifiers": "The canonical predicate quantifies over every cell i and every colour b smaller than A i, and requires an earlier cell j of colour b.",
+      "scope_and_credit": "The row-major clause is in the OEIS NAME and is echoed by archive line 48, including rank in+j and the possibility of absent colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the formula concerns indices 7,6,5,4,3, all within the source offset. No earlier recurrence instance is asserted.",
+      "clause": "universal-integer-recurrence",
+      "conclusion": "The positive equality has coefficients 10, −29, +20, −4 in exactly the displayed order and asserts the empirical recurrence for every n≥7.",
+      "definitions": "The natural cardinality count is cast to ℤ at each of the five indices, preserving the intended signed arithmetic for subtraction.",
+      "dependencies": "The target relies only on its explicit count and Mathlib integer arithmetic. The separately cited upstream result at the fixed revision has the identical shifted equality.",
+      "hypotheses": "There are no extra hypotheses on t or the counts. The four predecessor indices are t+6,t+5,t+4,t+3 corresponding to n−1,n−2,n−3,n−4.",
+      "nonvacuity": "The quantifier includes t=0 and arbitrarily large naturals. It relates actual combinatorial counts, without hypotheses that assume the recurrence itself.",
+      "quantifiers": "Each integer n≥7 has unique t=n−7 in the naturals and each natural t yields such an integer n. The universal quantifier covers the full specified range.",
+      "scope_and_credit": "The first FORMULA line of A229588, source.html line 232, is empirical and covers n>6. The separate Barker generating function and archive minimality question are distinct claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b36117fc7f685a4aaa1bde9be0da9f9de91258ea33d86acacfabbb2a4314b73e",
+  "repository": "lean4human/L4H-20261210-123401-E236-hardin-a229588-one-defect-strip-recurrence",
+  "reviewer_operation": "site-review-uGD4OVUt-tYsIxXooJip95JRJ2ToC05ngk-xUXMEA-s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and both decoded publication translations reproduce the OEIS A229588 NAME, OFFSET and first FORMULA line, with bond coordinates and canonical colour condition made precise by the fixed archive. The five clauses account for the entire literal array domain, both bond families, exact defect budget, first-appearance normalization and all integer recurrence indices and coefficients. The generating function in the second FORMULA line is a separately attributed assertion and is recorded independently, as is the archive follow-up of minimality. The frozen Target.lean directly formalizes the first empirical recurrence and adds no recurrence hypothesis.",
+  "source_digest": "cb7de5c86f8bbdc268c66c7a512a781a4c23e3ebe01924d936518bbba6e99126",
+  "target_id": "proposition"
+}
