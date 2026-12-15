@@ -31,7 +31,9 @@ private theorem hardinA229588_count_eq (n : ℕ) :
   unfold HardinA229588.count HardinA229588Strip.a
   apply congrArg Finset.card
   ext A
-  simp only [Finset.mem_filter, hardinA229588_defects_eq,
+  -- Expose both filter predicates before rewriting their conditions.
+  refine Iff.trans Finset.mem_filter (Iff.trans ?_ (Iff.symm Finset.mem_filter))
+  simp only [Finset.mem_univ, true_and, hardinA229588_defects_eq,
     HardinA229588.withinColumn, HardinA229588Strip.horizontal,
     HardinA229588.betweenColumns, HardinA229588Strip.between,
     HardinA229588.canonical, Canonical]
